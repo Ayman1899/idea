@@ -14,6 +14,7 @@
         "laravel/tinker": "^3.0"
     },
     "require-dev": {
+        "barryvdh/laravel-ide-helper": "^3.7",
         "driftingly/rector-laravel": "^2.7",
         "fakerphp/faker": "^1.23",
         "laravel/boost": "^2.2",
@@ -46,6 +47,9 @@
             "@php artisan migrate --force",
             "npm install --ignore-scripts",
             "npm run build"
+        ],
+        "pest": [
+            "vendor/bin/pest"
         ],
         "format": [
             "vendor/bin/rector",
