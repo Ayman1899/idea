@@ -14,6 +14,7 @@
         "laravel/tinker": "^3.0"
     },
     "require-dev": {
+        "barryvdh/laravel-ide-helper": "^3.7",
         "driftingly/rector-laravel": "^2.7",
         "fakerphp/faker": "^1.23",
         "laravel/boost": "^2.2",
@@ -23,6 +24,7 @@
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
         "pestphp/pest": "^5.3",
+        "pestphp/pest-plugin-browser": "^5.2",
         "pestphp/pest-plugin-laravel": "^5.0",
         "rector/rector": "^2.8"
     },
@@ -46,6 +48,9 @@
             "@php artisan migrate --force",
             "npm install --ignore-scripts",
             "npm run build"
+        ],
+        "pest": [
+            "vendor/bin/pest"
         ],
         "format": [
             "vendor/bin/rector",
