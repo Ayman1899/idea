@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App;
 
 enum IdeaStatus: string
@@ -8,7 +10,7 @@ enum IdeaStatus: string
     case IN_PROGRESS = 'in-progress';
     case COMPLETED = 'completed';
 
-    public function label(): string 
+    public function label(): string
     {
         return match ($this) {
             self::PENDING => 'Pending', // self is written instead of writting IdeaStatus::Pending

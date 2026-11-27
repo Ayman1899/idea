@@ -17,13 +17,8 @@ class Idea extends Model
     /** @use HasFactory<IdeaFactory> */
     use HasFactory;
 
-    protected $casts = [
-        'links' => AsArrayObject::class,
-        'status' => IdeaStatus::class
-    ];
-
-    protected $attributes = [
-        'status' => IdeaStatus::PENDING->value
+    protected $attributes = [ // this property defines default values
+        'status' => IdeaStatus::PENDING->value,
     ];
 
     public function user(): BelongsTo
@@ -34,5 +29,13 @@ class Idea extends Model
     public function steps(): HasMany
     {
         return $this->hasMany(Step::class);
+    }
+
+    protected function casts(): array
+    {
+        return [ // tells Eloquent how to automatically transform attribute values when they are retrieved from or saved to the database.
+            'links' => AsArrayObject::class,
+            'status' => IdeaStatus::class,
+        ];
     }
 }
