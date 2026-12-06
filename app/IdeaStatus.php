@@ -7,7 +7,7 @@ namespace App;
 enum IdeaStatus: string
 {
     case PENDING = 'pending';
-    case IN_PROGRESS = 'in-progress';
+    case IN_PROGRESS = 'in_progress';
     case COMPLETED = 'completed';
 
     public function label(): string

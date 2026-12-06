@@ -12,14 +12,14 @@ class SessionsController extends Controller
         return view('auth.login');
     }
 
-    public function store(Request $request) 
+    public function store(Request $request)
     {
         $attributes = $request->validate([
-            'email' => ['required', 'email', "max: 255"],
-            'password' => ['required', 'string', 'min: 8', 'max: 2550']
+            'email' => ['required', 'email', 'max: 255'],
+            'password' => ['required', 'string', 'min: 8', 'max: 2550'],
         ]);
 
-        if(!Auth::attempt($attributes)) {
+        if (! Auth::attempt($attributes)) {
             return back()->withErrors(['password' => 'Invalid email or password'])->withInput($request->only('email'));
         }
 
