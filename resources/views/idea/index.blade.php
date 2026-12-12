@@ -5,17 +5,21 @@
         <header class="py-8 md:py-12">
             <h1 class="text-3x1 font-bold">Ideas</h1>
             <p class="text-muted-foreground text-sm mt-2">Capture your thoughts. Make a plan.</p>
+            <x-card x-data @click="$dispatch('open-modal', 'create-idea')" is="button"
+                class="mt-10 cursor-pointer h-32 w-full text-left">
+                What's the idea?
+            </x-card>
         </header>
 
         <div>
             <a href="/ideas" class="btn {{ request()->has('status') ? 'btn-outlined' : '' }}">All</a>
             @foreach (App\IdeaStatus::cases() as $status)
-                <a href="/ideas?status={{ $status->value }}" class="btn {{ request('status')  ===  $status->value ? '' : 'btn-outlined'}}"
-                    >
+                <a href="/ideas?status={{ $status->value }}"
+                    class="btn {{ request('status') === $status->value ? '' : 'btn-outlined'}}">
                     {{ $status->label() }} <span class="text-xs pl-3">{{ $statusCounts->get($status->value) }}</span>
                 </a>
             @endforeach
-            
+
         </div>
 
         <div class="mt-10 text-muted-foreground">
@@ -39,7 +43,9 @@
             </div>
 
         </div>
-
+        <x-modal name="create-idea" title="New Idea">
+            <p>Slot content</p>
+        </x-modal>
     </div>
 
 </x-layout>
