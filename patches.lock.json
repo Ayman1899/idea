@@ -1,0 +1,17 @@
+{
+    "_hash": "9301188d6e1ccd961d3a0989a0ce8f098407fa42a1f6cb3bb2b814227d377036",
+    "patches": {
+        "pestphp/pest-plugin-browser": [
+            {
+                "package": "pestphp/pest-plugin-browser",
+                "description": "Fix Playwright server stdin handling on Windows",
+                "url": "patches/pest-browser-windows-stdin.patch",
+                "sha256": "ef15cc0489636087698738a720e1d48fc664d6aa0268331321102fca97ee7e14",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ]
+    }
+}
