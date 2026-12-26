@@ -42,7 +42,14 @@ class IdeaController extends Controller
      */
     public function store(StoreIdeaRequest $request)
     {
-        Auth::user()->ideas()->create($request->validated());
+        //dd($request->safe()->except('title')); // in order to use except and only methods on the data coming in the request, I must use safe method
+        $idea = Auth::user()->ideas()->create($request->safe()->except('steps'));
+
+        $idea->steps()->createMany(
+            collect($request->steps)->map(fn($step) => ['description' => $step])
+        );
+        
+
         return to_route('idea.index')->with('success', 'Idea created!');
     }
 
