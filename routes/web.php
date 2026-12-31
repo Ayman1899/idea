@@ -12,7 +12,7 @@ Route::redirect('/', '/ideas');
 
 Route::get('/ideas', [IdeaController::class, 'index'])->name('idea.index')->middleware('auth');
 Route::post('/ideas', [IdeaController::class, 'store'])->name('idea.store')->middleware('auth');
-Route::get('/ideas/{idea}', [IdeaController::class, 'show'])->name('idea.show')->middleware('auth');
+Route::get('/ideas/{idea}', [IdeaController::class, 'show'])->name('idea.show')->middleware('auth');//->can('workWith', 'idea');//idea here is a string parameter matching the route's url
 Route::delete('/ideas/{idea}', [IdeaController::class, 'destroy'])->name('idea.destroy')->middleware('auth');
 Route::patch('/step/{step}', [StepController::class, 'update'])->name('step.update')->middleware('auth');
 Route::get('/register', [RegisteredUserController::class, 'create'])->middleware('guest');

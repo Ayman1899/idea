@@ -55,10 +55,12 @@
                 newLink: '',
                 links: [],
                 newStep: '',
-                steps: []
+                steps: [],
+                hasImage: false
                 }"
-                @submit="if (! $refs.image.files.length) $refs.image.disabled = true"
-                method="POST" action="{{ route('idea.store') }}" enctype="multipart/form-data">
+                method="POST"
+                action="{{ route('idea.store') }}"
+                x-bind:enctype="hasImage ? 'multipart/form-data' : false">
                 @csrf
                 <div class="space-y-2">
                     <x-form.field label="Title" name="title" placeholder="Enter an idea for your title" autofocus
@@ -86,7 +88,7 @@
                     <div class="space-y-2">
                         <label for="image" id="image" class="label">Featured Image</label>
 
-                        <input type="file" name="image" accept="image/*" x-ref="image">
+                        <input type="file" name="image" accept="image/*" @change="hasImage = $event.target.files.length > 0">
                         <x-form.error name="image" />
                     </div>
 
